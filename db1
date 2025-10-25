@@ -1,0 +1,78 @@
+USE Academy
+GO
+
+CREATE TABLE Faculties (
+    Id INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+    Name NVARCHAR(100) NOT NULL UNIQUE CHECK (Name != '')
+);
+
+CREATE TABLE Departments (
+    Id INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+    Financing MONEY NOT NULL DEFAULT 0 CHECK (Financing >= 0),
+    Name NVARCHAR(100) NOT NULL UNIQUE CHECK (Name != '')
+);
+
+CREATE TABLE Groups (
+    Id INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+    Name NVARCHAR(10) NOT NULL UNIQUE CHECK (Name != ''),
+    Rating INT NOT NULL CHECK (Rating >= 0 AND Rating <= 5),
+    Year INT NOT NULL CHECK (Year >= 1 AND Year <= 5)
+);
+
+CREATE TABLE Teachers (
+    Id INT PRIMARY KEY IDENTITY(1,1) NOT NULL,
+    EmploymentDate DATE NOT NULL CHECK (EmploymentDate >= '1990-01-01'),
+    Name NVARCHAR(MAX) NOT NULL CHECK (Name != ''),
+    Premium MONEY NOT NULL DEFAULT 0 CHECK (Premium >= 0),
+    Salary MONEY NOT NULL CHECK (Salary > 0),
+    Surname NVARCHAR(MAX) NOT NULL CHECK (Surname != '')
+);
+
+INSERT INTO Faculties (Name) VALUES
+('Computer Science'),
+('Mathematics'),
+('Physics'),
+('Economics'),
+('Engineering');
+
+INSERT INTO Departments (Name, Financing) VALUES
+('Software Engineering', 50000),
+('Applied Mathematics', 45000),
+('Theoretical Physics', 40000),
+('Microeconomics', 35000),
+('Mechanical Engineering', 55000);
+
+INSERT INTO Groups (Name, Rating, Year) VALUES
+('CS-101', 5, 1),
+('CS-201', 4, 2),
+('MA-101', 5, 1),
+('PH-301', 3, 3),
+('EC-401', 4, 4),
+('EN-501', 5, 5);
+
+INSERT INTO Teachers (Name, Surname, Salary, Premium, EmploymentDate) VALUES
+('John', 'Smith', 25000, 5000, '2010-09-01'),
+('Jane', 'Doe', 28000, 6000, '2008-03-15'),
+('Michael', 'Johnson', 30000, 7000, '2005-01-20'),
+('Emily', 'Williams', 26000, 5500, '2012-08-10'),
+('David', 'Brown', 32000, 8000, '2000-06-05'),
+('Sarah', 'Jones', 27000, 6500, '2015-02-14'),
+('Robert', 'Davis', 29000, 7500, '1995-11-30'),
+('Lisa', 'Miller', 31000, 7800, '2003-04-25'),
+('James', 'Wilson', 24000, 4500, '2018-09-01'),
+('Maria', 'Garcia', 33000, 9000, '1992-07-15');
+
+SELECT * FROM Faculties;
+SELECT * FROM Departments;
+SELECT * FROM Groups;
+SELECT * FROM Teachers;
+SELECT Name, Surname, Salary FROM Teachers WHERE Salary > 25000;
+SELECT * FROM Groups WHERE Year = 1;
+SELECT * FROM Departments WHERE Financing > 40000;
+SELECT Name, Surname, EmploymentDate 
+FROM Teachers 
+WHERE EmploymentDate < DATEADD(YEAR, -20, GETDATE());
+SELECT AVG(Salary) AS AverageSalary FROM Teachers;
+SELECT Name, Surname, Salary, Premium, (Salary + Premium) AS TotalSalary
+FROM Teachers
+ORDER BY TotalSalary DESC;
